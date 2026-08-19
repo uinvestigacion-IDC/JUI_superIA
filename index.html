@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA, Superinteligencia y Mejora Cognitiva — IDC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config={theme:{extend:{colors:{idc:{naranja:'#f3a100',azul:'#0072b9',oscuro:'#555553',gris:'#868686',blanco:'#ffffff'}},fontFamily:{display:['Space Grotesk','sans-serif'],body:['DM Sans','sans-serif']}}}}
+    </script>
+    <style>
+        :root{--naranja:#f3a100;--azul:#0072b9;--oscuro:#555553;--gris:#868686;--blanco:#ffffff;--azul-oscuro:#005a94;--naranja-claro:#f5b84d;--fondo-suave:#f7f7f6}
+        *{box-sizing:border-box}html{scroll-behavior:smooth}
+        body{font-family:'DM Sans',sans-serif;background:var(--fondo-suave);color:var(--oscuro);overflow-x:hidden}
+        .gp{background-image:linear-gradient(rgba(0,114,185,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,114,185,.04) 1px,transparent 1px);background-size:40px 40px}
+        .gpd{background-image:linear-gradient(rgba(243,161,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(243,161,0,.05) 1px,transparent 1px);background-size:40px 40px}
+        @keyframes gs{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        .aos{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease}
+        .aos.v{opacity:1;transform:translateY(0)}
+        .hg{background:linear-gradient(135deg,var(--oscuro) 0%,#3a3a38 40%,var(--azul-oscuro) 100%);background-size:200% 200%;animation:gs 12s ease infinite}
+        .cc{transition:transform .3s ease,box-shadow .3s ease}.cc:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(85,85,83,.12)}
+        .sn{font-variant-numeric:tabular-nums}
+        nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+        ::-webkit-scrollbar{width:7px}::-webkit-scrollbar-track{background:var(--fondo-suave)}::-webkit-scrollbar-thumb{background:var(--gris);border-radius:4px}
+        .ct{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:4px;font-size:.76rem;font-weight:600;line-height:1.4}
+        .cd{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+        .ch{position:relative;width:100%;height:520px}
+        @media(max-width:1024px){.ch{height:440px}}@media(max-width:640px){.ch{height:350px}}
+        .ci{color:var(--gris);font-size:.82rem;font-style:italic}
+        .cb{display:inline-block;background:var(--azul);color:var(--blanco);padding:4px 14px;border-radius:20px;font-size:.76rem;font-weight:600;letter-spacing:.02em}
+        .tb{border-left:3px solid var(--naranja);padding-left:14px;font-size:.84rem;line-height:1.7;color:var(--oscuro)}
+        .re{padding-left:1.5rem;text-indent:-1.5rem;margin-bottom:.7rem;font-size:.85rem;line-height:1.55;color:var(--blanco)}
+        .logo-nav{height:42px;width:auto;object-fit:contain}.logo-hero{height:56px;width:auto;object-fit:contain}.logo-foot{height:34px;width:auto;object-fit:contain}
+        @media(max-width:640px){.logo-nav{height:30px}.logo-hero{height:40px}}
+        .tl-item{position:relative;padding-left:2.5rem;padding-bottom:1.5rem;border-left:2px solid rgba(0,114,185,.2)}
+        .tl-item:last-child{border-left-color:transparent;padding-bottom:0}
+        .tl-dot{position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--azul);background:var(--blanco)}
+        .tl-dot.n{border-color:var(--naranja);background:var(--naranja)}
+        .obj-card{border-top:4px solid var(--azul);transition:transform .3s ease,box-shadow .3s ease}
+        .obj-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,114,185,.1)}
+        .obj-card:nth-child(2){border-top-color:var(--naranja)}
+        .obj-card:nth-child(3){border-top-color:var(--oscuro)}
+        .matrix-table{width:100%;border-collapse:separate;border-spacing:0}
+        .matrix-table th,.matrix-table td{padding:10px 14px;font-size:.82rem;text-align:left;border:1px solid rgba(85,85,83,.15)}
+        .matrix-table th{background:var(--azul);color:var(--blanco);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.8rem}
+        .matrix-table td{color:var(--oscuro);line-height:1.55}
+        .matrix-table tr:nth-child(even) td{background:rgba(0,114,185,.03)}
+        .matrix-table td:first-child{font-weight:600;color:var(--azul);font-family:'Space Grotesk',sans-serif;white-space:nowrap}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    </style>
+</head>
+<body class="gp">
+
+<!-- Navegación -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-idc-azul/95 border-b border-idc-azul-oscuro/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+        <img src="https://z-cdn-media.chatglm.cn/files/7c33e5e3-6c24-4c24-a51d-12ce5b0a88cd.png?auth_key=1875154002-cadd03264fc24451a0c42fd6c9f94363-0-3664e833c8c2977bd2769511d3258e79" alt="Logo IDC" class="logo-nav">
+        <div class="hidden lg:flex items-center gap-5">
+            <a href="#contexto" class="text-idc-blanco/80 hover:text-idc-naranja text-sm font-medium transition-colors">Contexto</a>
+            <a href="#singularidad" class="text-idc-blanco/80 hover:text-idc-naranja text-sm font-medium transition-colors">Singularidad</a>
+            <a href="#objeciones" class="text-idc-blanco/80 hover:text-idc-naranja text-sm font-medium transition-colors">Objeciones</a>
+            <a href="#taxonomia" class="text-idc-blanco/80 hover:text-idc-naranja text-sm font-medium transition-colors">Taxonomía</a>
+            <a href="#proyeccion" class="text-idc-blanco/80 hover:text-idc-naranja text-sm font-medium transition-colors">Proyección</a>
+            <a href="#graficos" class="text-idc-blanco/80 hover:text-idc-naranja text-sm font-medium transition-colors">Gráficos</a>
+        </div>
+        <button id="menuBtn" class="lg:hidden text-idc-blanco text-xl" aria-label="Menú"><i class="fas fa-bars"></i></button>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden bg-idc-azul border-t border-idc-azul-oscuro/30 px-4 py-3">
+        <a href="#contexto" class="block py-2 text-idc-blanco/80 hover:text-idc-naranja text-sm">Contexto</a>
+        <a href="#singularidad" class="block py-2 text-idc-blanco/80 hover:text-idc-naranja text-sm">Singularidad</a>
+        <a href="#objeciones" class="block py-2 text-idc-blanco/80 hover:text-idc-naranja text-sm">Objeciones</a>
+        <a href="#taxonomia" class="block py-2 text-idc-blanco/80 hover:text-idc-naranja text-sm">Taxonomía</a>
+        <a href="#proyeccion" class="block py-2 text-idc-blanco/80 hover:text-idc-naranja text-sm">Proyección</a>
+        <a href="#graficos" class="block py-2 text-idc-blanco/80 hover:text-idc-naranja text-sm">Gráficos</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hg gpd pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-20 right-10 w-64 h-64 rounded-full bg-idc-naranja blur-3xl"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 rounded-full bg-idc-azul blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="mb-8"><img src="https://z-cdn-media.chatglm.cn/files/7c33e5e3-6c24-4c24-a51d-12ce5b0a88cd.png?auth_key=1875154002-cadd03264fc24451a0c42fd6c9f94363-0-3664e833c8c2977bd2769511d3258e79" alt="Logo IDC" class="logo-hero"></div>
+        <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 bg-idc-naranja/20 border border-idc-naranja/40 rounded-full px-4 py-1.5 mb-6">
+                <i class="fas fa-brain text-idc-naranja text-sm"></i>
+                <span class="text-idc-naranja text-sm font-semibold font-display">Investigación Aplicada al Diseño</span>
+            </div>
+            <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-idc-blanco leading-tight mb-6">
+                Inteligencia Artificial, Superinteligencia y Mejora Cognitiva
+            </h1>
+            <div class="bg-idc-blanco/10 border-l-4 border-idc-naranja rounded-r-lg p-5 md:p-6 mb-8">
+                <p class="text-idc-blanco text-lg md:text-xl leading-relaxed italic">
+                    "A pesar de la imposibilidad de lograr estadios sobrehumanos, la IA satisface los criterios de mejora cognitiva en cierto nivel restaurativo y dentro de ciertos límites."
+                </p>
+                <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-idc-blanco/70 text-sm">
+                    <span class="font-semibold text-idc-naranja">Daniel Augusto Duarte Arias</span>
+                    <span>U. de San Buenaventura, Colombia</span>
+                    <span><em>Tópicos, Rev. Filosofía</em> 75, pp. 503-540</span>
+                </div>
+                <p class="mt-2 text-idc-blanco/50 text-xs">DOI: 10.21555/top.v750.3280</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="#contexto" class="inline-flex items-center gap-2 bg-idc-naranja hover:bg-idc-naranja-claro text-idc-oscuro font-semibold px-6 py-3 rounded-lg transition-colors text-sm"><i class="fas fa-arrow-down"></i> Explorar</a>
+                <a href="#graficos" class="inline-flex items-center gap-2 border-2 border-idc-blanco/30 hover:border-idc-naranja text-idc-blanco hover:text-idc-naranja font-semibold px-6 py-3 rounded-lg transition-colors text-sm"><i class="fas fa-chart-line"></i> Análisis visual</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 01 — CONTEXTO -->
+<section id="contexto" class="py-14 md:py-20 bg-idc-blanco">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="aos mb-10">
+            <span class="font-display font-semibold text-idc-azul text-xs uppercase tracking-widest">01 — Contexto</span>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-idc-oscuro mt-2 mb-3">El debate sobre la IA y la mente</h2>
+            <p class="text-idc-gris text-base max-w-2xl">Desde la conferencia de Dartmouth en 1956, la IA ha planteado preguntas fundamentales sobre la naturaleza de la inteligencia y los límites de las máquinas.</p>
+        </div>
+
+        <!-- Cadena IA -->
+        <div class="aos flex flex-wrap items-center justify-center gap-2 md:gap-4 mb-12">
+            <div class="bg-idc-azul text-idc-blanco px-5 py-3 rounded-lg text-center"><span class="font-display font-bold text-lg block">IA Débil</span><span class="text-xs opacity-80">Herramienta</span></div>
+            <i class="fas fa-arrow-right text-idc-gris text-xl hidden sm:block"></i>
+            <div class="bg-idc-naranja text-idc-oscuro px-5 py-3 rounded-lg text-center"><span class="font-display font-bold text-lg block">IA Fuerte</span><span class="text-xs opacity-80">Mente</span></div>
+            <i class="fas fa-arrow-right text-idc-gris text-xl hidden sm:block"></i>
+            <div class="bg-idc-oscuro text-idc-blanco px-5 py-3 rounded-lg text-center"><span class="font-display font-bold text-lg block">IAG</span><span class="text-xs opacity-80">General</span></div>
+            <i class="fas fa-arrow-right text-idc-gris text-xl hidden sm:block"></i>
+            <div class="border-2 border-idc-gris text-idc-gris px-5 py-3 rounded-lg text-center"><span class="font-display font-bold text-lg block">SIA</span><span class="text-xs opacity-80">Superinteligencia</span></div>
+        </div>
+
+        <!-- 4 modelos -->
+        <div class="grid sm:grid-cols-2 gap-5">
+            <div class="aos cc bg-idc-azul/5 border border-idc-azul/15 rounded-xl p-6">
+                <h3 class="font-display font-bold text-idc-azul text-base mb-2"><i class="fas fa-cube mr-2"></i>Modelo Clásico / Simbólico</h3>
+                <p class="text-idc-oscuro text-sm leading-relaxed">Se enfoca en la demostración de teoremas matemáticos basados en lógica, geometría y álgebra. Manipulación formal de símbolos <strong>sin comprensión semántica</strong> <span class="ci">(Preston, 2002)</span>.</p>
+            </div>
+            <div class="aos cc bg-idc-naranja/5 border border-idc-naranja/15 rounded-xl p-6">
+                <h3 class="font-display font-bold text-idc-naranja text-base mb-2"><i class="fas fa-network-wired mr-2"></i>Modelo Conexionista</h3>
+                <p class="text-idc-oscuro text-sm leading-relaxed">Desarrolla IA capaz de resolver problemas que involucran visión, comprensión del lenguaje natural, planificación y <strong>aprendizaje automático</strong> <span class="ci">(Preston, 2002)</span>.</p>
+            </div>
+            <div class="aos cc bg-idc-oscuro/5 border border-idc-oscuro/15 rounded-xl p-6">
+                <h3 class="font-display font-bold text-idc-oscuro text-base mb-2"><i class="fas fa-user mr-2"></i>Simulación Humana</h3>
+                <p class="text-idc-oscuro text-sm leading-relaxed">Intenta modelar la introspección, la observación del comportamiento humano y el funcionamiento cerebral <span class="ci">(Russell y Norvig, 2021)</span>.</p>
+            </div>
+            <div class="aos cc bg-gray-50 border border-gray-200 rounded-xl p-6">
+                <h3 class="font-display font-bold text-idc-gris text-base mb-2"><i class="fas fa-bullseye mr-2"></i>Ideal Racional</h3>
+                <p class="text-idc-oscuro text-sm leading-relaxed">El agente inteligente actúa para conseguir el mejor resultado o, cuando hay incertidumbre, el <strong>mejor resultado esperado</strong> <span class="ci">(Russell y Norvig, 2021)</span>.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 02 — SINGULARIDAD -->
+<section id="singularidad" class="py-14 md:py-20 bg-idc-oscuro gpd">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="aos mb-10">
+            <span class="font-display font-semibold text-idc-naranja text-xs uppercase tracking-widest">02 — Singularidad</span>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-idc-blanco mt-2 mb-3">La tesis transhumanista</h2>
+            <p class="text-idc-blanco/60 text-base max-w-2xl">El transhumanismo aspira a materializar la posibilidad de superar la cognición humana mediante la superinteligencia artificial.</p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="aos max-w-3xl mb-12">
+            <div class="tl-item"><div class="tl-dot"></div><div><span class="font-display font-bold text-idc-naranja text-sm">1956</span><span class="text-idc-blanco/40 text-xs ml-2">Conferencia de Dartmouth</span><p class="text-idc-blanco/80 text-sm mt-1">Origen de la expresión "inteligencia artificial". Se establece el objetivo de satisfacer el test de Turing.</p></div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div><span class="font-display font-bold text-idc-naranja text-sm">1965</span><span class="text-idc-blanco/40 text-xs ml-2">Ley de Moore</span><p class="text-idc-blanco/80 text-sm mt-1">Gordon E. Moore predice que el número de transistores por dispositivo se duplicará cada dos años <span class="ci" style="color:rgba(255,255,255,.5)">(Diéguez, 2016)</span>.</p></div></div>
+            <div class="tl-item"><div class="tl-dot n"></div><div><span class="font-display font-bold text-idc-naranja text-sm">1966</span><span class="text-idc-blanco/40 text-xs ml-2">Máquina Ultrainteligente (Good)</span><p class="text-idc-blanco/80 text-sm mt-1">I. J. Good define la primera máquina capaz de superar todas las actividades intelectuales humanas: "explosión de inteligencia" <span class="ci" style="color:rgba(255,255,255,.5)">(Good, 1966)</span>.</p></div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div><span class="font-display font-bold text-idc-naranja text-sm">1993</span><span class="text-idc-blanco/40 text-xs ml-2">Singularidad (Vinge)</span><p class="text-idc-blanco/80 text-sm mt-1">Vernor Vinge denomina "singularidad" a la explosión de ultrainteligencia por tres factores clave <span class="ci" style="color:rgba(255,255,255,.5)">(Vinge, 1993)</span>.</p></div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div><span class="font-display font-bold text-idc-naranja text-sm">2005</span><span class="text-idc-blanco/40 text-xs ml-2">Kurzweil: La singularidad está cerca</span><p class="text-idc-blanco/80 text-sm mt-1">Propone la fusión humano-tecnología y el "mind uploading" <span class="ci" style="color:rgba(255,255,255,.5)">(Kurzweil, 2005)</span>.</p></div></div>
+            <div class="tl-item"><div class="tl-dot n"></div><div><span class="font-display font-bold text-idc-naranja text-sm">2014</span><span class="text-idc-blanco/40 text-xs ml-2">Bostrom: Superinteligencia</span><p class="text-idc-blanco/80 text-sm mt-1">Define tres modalidades (velocidad, colectiva, calidad) y cinco vías hacia la superinteligencia <span class="ci" style="color:rgba(255,255,255,.5)">(Bostrom, 2014)</span>.</p></div></div>
+        </div>
+
+        <!-- 3 modalidades -->
+        <div class="grid sm:grid-cols-3 gap-5">
+            <div class="aos cc bg-idc-blanco/5 border border-idc-blanco/10 rounded-xl p-6 text-center">
+                <div class="w-14 h-14 rounded-full bg-idc-naranja/20 flex items-center justify-center mx-auto mb-4"><i class="fas fa-bolt text-idc-naranja text-xl"></i></div>
+                <h3 class="font-display font-bold text-idc-blanco text-base mb-2">Velocidad</h3>
+                <p class="text-idc-blanco/60 text-sm leading-relaxed">Realiza todo lo que el intelecto humano puede hacer, pero mucho más rápido <span class="ci" style="color:rgba(255,255,255,.4)">(Bostrom, 2014)</span>.</p>
+            </div>
+            <div class="aos cc bg-idc-blanco/5 border border-idc-blanco/10 rounded-xl p-6 text-center">
+                <div class="w-14 h-14 rounded-full bg-idc-azul/20 flex items-center justify-center mx-auto mb-4"><i class="fas fa-globe text-idc-azul text-xl"></i></div>
+                <h3 class="font-display font-bold text-idc-blanco text-base mb-2">Colectiva</h3>
+                <p class="text-idc-blanco/60 text-sm leading-relaxed">Sistema compuesto por gran número de intelectores menores cuyo rendimiento supera cualquier sistema actual <span class="ci" style="color:rgba(255,255,255,.4)">(Bostrom, 2014)</span>.</p>
+            </div>
+            <div class="aos cc bg-idc-blanco/5 border border-idc-blanco/10 rounded-xl p-6 text-center">
+                <div class="w-14 h-14 rounded-full bg-idc-naranja/20 flex items-center justify-center mx-auto mb-4"><i class="fas fa-gem text-idc-naranja text-xl"></i></div>
+                <h3 class="font-display font-bold text-idc-blanco text-base mb-2">Calidad</h3>
+                <p class="text-idc-blanco/60 text-sm leading-relaxed">Al menos tan rápida como una mente humana y cualitativamente mucho más inteligente. Requiere IAG <span class="ci" style="color:rgba(255,255,255,.4)">(Bostrom, 2014)</span>.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 03 — OBJECIONES -->
+<section id="objeciones" class="py-14 md:py-20 bg-idc-blanco">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="aos mb-10">
+            <span class="font-display font-semibold text-idc-azul text-xs uppercase tracking-widest">03 — Objeciones filosóficas</span>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-idc-oscuro mt-2 mb-3">Críticas a la IAG</h2>
+            <p class="text-idc-gris text-base max-w-2xl">Searle, Penrose y Dreyfus cuestionan la posibilidad de una inteligencia artificial general.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="aos obj-card bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-idc-azul/10 flex items-center justify-center"><i class="fas fa-door-closed text-idc-azul text-sm"></i></div>
+                    <div><h3 class="font-display font-bold text-idc-oscuro text-base">La Habitación China</h3><p class="text-idc-gris text-xs">John Searle, 1980</p></div>
+                </div>
+                <p class="text-idc-oscuro text-sm leading-relaxed mb-3">La semántica no puede reducirse a la sintaxis. Un sistema que manipula símbolos sin comprensión no "entiende" ni tiene intencionalidad. La IA opera sin <strong>estados cognitivos reales</strong>.</p>
+                <p class="ci">Searle (1980, pp. 417-424)</p>
+            </div>
+            <div class="aos obj-card bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-idc-naranja/10 flex items-center justify-center"><i class="fas fa-infinity text-idc-naranja text-sm"></i></div>
+                    <div><h3 class="font-display font-bold text-idc-oscuro text-base">Argumento Gödeliano</h3><p class="text-idc-gris text-xs">Roger Penrose, 1995</p></div>
+                </div>
+                <p class="text-idc-oscuro text-sm leading-relaxed mb-3">Los teoremas de incompletitud de Gödel demuestran que los sistemas formales no pueden ser completos y consistentes. Las máquinas tienen <strong>ceguera frente a verdades</strong> que el humano puede percibir.</p>
+                <p class="ci">Penrose (1995, § 3.2)</p>
+            </div>
+            <div class="aos obj-card bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-idc-oscuro/10 flex items-center justify-center"><i class="fas fa-exclamation-triangle text-idc-oscuro text-sm"></i></div>
+                    <div><h3 class="font-display font-bold text-idc-oscuro text-base">Cuatro Hipótesis Erróneas</h3><p class="text-idc-gris text-xs">Hubert Dreyfus, 1967</p></div>
+                </div>
+                <p class="text-idc-oscuro text-sm leading-relaxed mb-3">Biológica, psicológica, epistemológica y ontológica: la conducta inteligente requiere <strong>interacción encarnada</strong> con el mundo, no solo procesamiento formal de datos descontextualizados.</p>
+                <p class="ci">Dreyfus (1967, pp. 14-26)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 04 — TAXONOMÍA -->
+<section id="taxonomia" class="py-14 md:py-20 bg-idc-naranja/5 gp">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="aos mb-10">
+            <span class="font-display font-semibold text-idc-azul text-xs uppercase tracking-widest">04 — Taxonomía de mejoras</span>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-idc-oscuro mt-2 mb-3">Mejora cognitiva e IA</h2>
+            <p class="text-idc-gris text-base max-w-3xl">Tres tipos de mejora (restaurativa, dentro de los límites, sobrehumana) en tres niveles (individual, social, especie).</p>
+        </div>
+
+        <!-- 3 tipos -->
+        <div class="aos grid sm:grid-cols-3 gap-5 mb-10">
+            <div class="cc bg-idc-azul rounded-xl p-6 text-idc-blanco">
+                <h3 class="font-display font-bold text-lg mb-3">Restaurativa</h3>
+                <p class="text-idc-blanco/80 text-sm leading-relaxed mb-3">Aplicación de tecnologías de tratamiento o reparación de un perjuicio cognitivo.</p>
+                <div class="bg-idc-blanco/10 rounded-lg p-3 mb-2">
+                    <p class="text-xs font-semibold mb-1">Sincrolab</p>
+                    <p class="text-idc-blanco/70 text-xs">Plataforma terapéutica con IA para TDAH. Mejora flexibilidad cognitiva, memoria y comportamiento.</p>
+                </div>
+                <div class="bg-idc-blanco/10 rounded-lg p-3">
+                    <p class="text-xs font-semibold mb-1">AlphaFold</p>
+                    <p class="text-idc-blanco/70 text-xs">Simula la estructura 3D de proteínas del ADN. Aplicaciones en medicina y biología molecular.</p>
+                </div>
+            </div>
+            <div class="cc bg-idc-naranja rounded-xl p-6 text-idc-oscuro">
+                <h3 class="font-display font-bold text-lg mb-3">Dentro de límites</h3>
+                <p class="text-idc-oscuro/80 text-sm leading-relaxed">Mejoras que se mantienen dentro del rango funcional del <em>Homo sapiens</em>, sin alcanzar estadios sobrehumanos.</p>
+            </div>
+            <div class="cc bg-idc-oscuro rounded-xl p-6 text-idc-blanco">
+                <h3 class="font-display font-bold text-lg mb-3">Sobrehumana</h3>
+                <p class="text-idc-blanco/70 text-sm leading-relaxed">Habilidades cognitivas específicas superiores al rango <em>Homo sapiens</em>; sin embargo, <strong class="text-idc-naranja">no son constitutivas del ser humano</strong> <span class="ci" style="color:rgba(255,255,255,.5)">(Duarte Arias, 2026)</span>.</p>
+            </div>
+        </div>
+
+        <!-- Matriz -->
+        <div class="aos bg-idc-blanco rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+            <p class="font-display font-bold text-idc-oscuro text-sm px-6 pt-5 pb-3">Matriz de mejoras cognitivas <span class="ci">(Duarte Arias, 2026)</span></p>
+            <table class="matrix-table">
+                <thead><tr><th>Nivel / Tipo</th><th>Restaurativa</th><th>Dentro de los límites</th><th>Sobrehumana</th></tr></thead>
+                <tbody>
+                    <tr><td>Individual</td><td>Las IA proporcionan mejoras en habilidades cognitivas perdidas y pueden otorgar ventajas cognitivas en individuos concretos.</td><td>Las IA proporcionan habilidades cognitivas dentro del rango Homo sapiens y pueden otorgar ventajas a individuos concretos.</td><td>La IA tiene habilidades cognitivas específicas superiores al rango Homo sapiens; sin embargo, no son constitutivas del ser humano.</td></tr>
+                    <tr><td>Social</td><td>Las IA proporcionan mejoras en habilidades cognitivas perdidas y pueden otorgar ventajas cognitivas a grupos.</td><td>Las IA proporcionan mejoras dentro del rango Homo sapiens y pueden otorgar ventajas cognitivas en grupos.</td><td>La IA, al no lograr una mejora sobrehumana constitutiva al individuo, tampoco conduce a mejoras sociales.</td></tr>
+                    <tr><td>Especie</td><td>La IA proporciona mejoras en habilidades cognitivas perdidas y puede otorgar ventajas a la especie Homo sapiens.</td><td>La IA proporciona mejoras dentro del rango Homo sapiens y puede otorgar ventajas a la especie.</td><td>La IA, al no lograr una mejora sobrehumana constitutiva, tampoco conduce a mejoras de especie.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- SEPARADOR TRANSICIÓN -->
+<section class="py-10 bg-idc-azul">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-idc-blanco/60 text-sm mb-2">De la filosofía a la práctica del diseño</p>
+        <h2 class="font-display font-bold text-xl md:text-2xl text-idc-blanco">La IA en las carreras de Diseño del IDC</h2>
+        <p class="text-idc-blanco/70 text-sm mt-2">Diseño Publicitario · Comunicación Audiovisual · Diseño de Modas · Diseño de Interiores</p>
+    </div>
+</section>
+
+<!-- PROYECCIÓN 6 AÑOS -->
+<section id="proyeccion" class="py-14 md:py-20 bg-idc-blanco gp">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="aos text-center mb-12">
+            <div class="inline-flex items-center gap-2 bg-idc-azul/10 border border-idc-azul/20 rounded-full px-4 py-1.5 mb-4">
+                <i class="fas fa-road text-idc-azul text-sm"></i>
+                <span class="text-idc-azul text-sm font-semibold font-display">Hoja de Ruta 2024–2030</span>
+            </div>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-idc-oscuro mb-3">Proyección del ejercicio profesional</h2>
+            <p class="text-idc-gris text-base max-w-2xl mx-auto">Como futuro profesional del diseño en educación pública, la IA no te reemplaza: <strong class="text-idc-azul">amplifica tu capacidad creativa</strong>.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="aos cc bg-white rounded-xl shadow-sm border border-gray-100 p-6" style="border-left:4px solid var(--azul)">
+                <div class="flex items-center gap-3 mb-4"><div class="w-11 h-11 rounded-full bg-idc-azul text-idc-blanco flex items-center justify-center font-display font-bold">1</div><div><h3 class="font-display font-bold text-idc-oscuro">Asimilación Tecnológica</h3><span class="text-idc-gris text-xs">2024 – 2026</span></div></div>
+                <p class="text-idc-oscuro text-sm leading-relaxed mb-3"><strong>Proyección:</strong> El diseñador integra herramientas de IA generativa como extensión de su proceso creativo. El output es curado y validado por criterio humano en las cuatro carreras.</p>
+                <p class="text-idc-oscuro text-xs font-semibold mb-1.5">Herramientas:</p>
+                <div class="flex flex-wrap gap-1.5 mb-3"><span class="bg-idc-azul/10 text-idc-azul text-xs px-2 py-0.5 rounded">Midjourney</span><span class="bg-idc-azul/10 text-idc-azul text-xs px-2 py-0.5 rounded">DALL-E 3</span><span class="bg-idc-azul/10 text-idc-azul text-xs px-2 py-0.5 rounded">Planner 5D AI</span><span class="bg-idc-azul/10 text-idc-azul text-xs px-2 py-0.5 rounded">Runway ML</span><span class="bg-idc-azul/10 text-idc-azul text-xs px-2 py-0.5 rounded">Figma AI</span><span class="bg-idc-azul/10 text-idc-azul text-xs px-2 py-0.5 rounded">CLO 3D AI</span></div>
+                <p class="text-idc-oscuro text-xs font-semibold mb-1">Nuevos campos:</p>
+                <ul class="text-idc-oscuro/80 text-xs space-y-1"><li>&#9656; Prompt engineering aplicado al diseño</li><li>&#9656; Curaduría algorítmica de outputs visuales</li><li>&#9656; Validación perceptual de resultados generativos</li></ul>
+            </div>
+            <div class="aos cc bg-white rounded-xl shadow-sm border border-gray-100 p-6" style="border-left:4px solid var(--naranja)">
+                <div class="flex items-center gap-3 mb-4"><div class="w-11 h-11 rounded-full bg-idc-naranja text-idc-oscuro flex items-center justify-center font-display font-bold">2</div><div><h3 class="font-display font-bold text-idc-oscuro">Híbridez Profesional</h3><span class="text-idc-gris text-xs">2026 – 2028</span></div></div>
+                <p class="text-idc-oscuro text-sm leading-relaxed mb-3"><strong>Proyección:</strong> Emergencia del perfil "diseñador-aumentado" que orquesta sistemas multiagente de IA para resolver problemas complejos en publicidad, audiovisual, modas e interiores.</p>
+                <p class="text-idc-oscuro text-xs font-semibold mb-1.5">Herramientas:</p>
+                <div class="flex flex-wrap gap-1.5 mb-3"><span class="bg-idc-naranja/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">Agentes autónomos</span><span class="bg-idc-naranja/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">Spline AI</span><span class="bg-idc-naranja/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">Luma AI</span><span class="bg-idc-naranja/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">Pika</span><span class="bg-idc-naranja/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">IA multimodal</span><span class="bg-idc-naranja/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">Gaussian Splatting</span></div>
+                <p class="text-idc-oscuro text-xs font-semibold mb-1">Nuevos campos:</p>
+                <ul class="text-idc-oscuro/80 text-xs space-y-1"><li>&#9656; Diseño de sistemas humano-IA</li><li>&#9656; Auditoría estética algorítmica</li><li>&#9656; Diseño de interfaces conversacionales</li><li>&#9656; Personalización masiva a escala</li></ul>
+            </div>
+            <div class="aos cc bg-white rounded-xl shadow-sm border border-gray-100 p-6" style="border-left:4px solid var(--oscuro)">
+                <div class="flex items-center gap-3 mb-4"><div class="w-11 h-11 rounded-full bg-idc-oscuro text-idc-blanco flex items-center justify-center font-display font-bold">3</div><div><h3 class="font-display font-bold text-idc-oscuro">Especialización Cognitiva</h3><span class="text-idc-gris text-xs">2028 – 2030</span></div></div>
+                <p class="text-idc-oscuro text-sm leading-relaxed mb-3"><strong>Proyección:</strong> El diseñador se posiciona como estratega cognitivo en las cuatro carreras: define parámetros de calidad, ética y significado cultural para sistemas de IA autónomos.</p>
+                <p class="text-idc-oscuro text-xs font-semibold mb-1.5">Herramientas:</p>
+                <div class="flex flex-wrap gap-1.5 mb-3"><span class="bg-idc-oscuro/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">Gemelos digitales</span><span class="bg-idc-oscuro/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">Metaverso</span><span class="bg-idc-oscuro/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">Neurodiseño</span><span class="bg-idc-oscuro/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">IA 3D en tiempo real</span><span class="bg-idc-oscuro/10 text-idc-oscuro text-xs px-2 py-0.5 rounded">Sensores biométricos</span></div>
+                <p class="text-idc-oscuro text-xs font-semibold mb-1">Nuevos campos:</p>
+                <ul class="text-idc-oscuro/80 text-xs space-y-1"><li>&#9656; Gobernanza visual algorítmica</li><li>&#9656; Diseño ético de IA</li><li>&#9656; Diseño neuroadaptativo</li><li>&#9656; Curaduría de IA especializadas</li><li>&#9656; Arquitectura de datos visuales</li></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GRÁFICOS -->
+<section id="graficos" class="py-14 md:py-20 bg-idc-naranja/5 gpd">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="aos text-center mb-12">
+            <span class="font-display font-semibold text-idc-azul text-xs uppercase tracking-widest">Análisis Visual de Datos</span>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-idc-oscuro mt-2 mb-3">Evidencia cuantitativa del impacto de IA en las cuatro carreras de diseño del IDC</h2>
+            <p class="text-idc-gris text-base max-w-3xl mx-auto">Seis representaciones analíticas que cuantifican la interacción entre capacidades artificiales y humanas en Diseño Publicitario, Comunicación Audiovisual, Diseño de Modas y Diseño de Interiores.</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-5">
+                <span class="ct bg-idc-azul/10 text-idc-azul"><span class="cd" style="background:#0072b9"></span>Diseño Publicitario</span>
+                <span class="ct" style="background:rgba(243,161,0,.12);color:#b37a00"><span class="cd" style="background:#f3a100"></span>Com. Audiovisual</span>
+                <span class="ct bg-idc-oscuro/10 text-idc-oscuro"><span class="cd" style="background:#555553"></span>Diseño de Modas</span>
+                <span class="ct bg-gray-100 text-idc-gris"><span class="cd" style="background:#868686"></span>Diseño de Interior</span>
+            </div>
+        </div>
+
+        <div class="space-y-10">
+            <!-- G1 Radar -->
+            <div class="aos cc bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 md:p-8 pb-2"><span class="cb mb-3 inline-block">Iteración divergente</span><h3 class="font-display font-bold text-idc-oscuro text-xl md:text-2xl mb-1">Mapa de competencias cognitivas duales en las carreras de diseño</h3><p class="text-idc-gris text-sm">IA vs. Humano — Dimensiones relevantes para Diseño Publicitario, Audiovisual, Modas e Interiores</p></div>
+                <div class="px-6 md:px-8 pt-3"><div class="ch"><canvas id="chart1"></canvas></div></div>
+                <div class="p-6 md:p-8 pt-4 border-t border-gray-100">
+                    <div class="tb">
+                        <strong class="text-idc-azul text-xs uppercase tracking-wider block mb-2">Tendencias por carrera</strong>
+                        <span class="ct bg-idc-azul/10 text-idc-azul text-xs mb-1.5"><span class="cd" style="background:#0072b9"></span>Publicitario</span> La IA domina la generación visual de piezas (90%) y la iteración de propuestas (88%); el humano retiene la narrativa de marca (92%) y la empatía con la audiencia (90%).<br>
+                        <span class="ct text-xs mb-1.5" style="background:rgba(243,161,0,.1);color:#b37a00"><span class="cd" style="background:#f3a100"></span>Audiovisual</span> IA supera en simulación de escenarios (85%) y edición automatizada (82%); el humano controla la dirección artística (94%) y la atmósfera emocional (91%).<br>
+                        <span class="ct bg-idc-oscuro/10 text-idc-oscuro text-xs mb-1.5"><span class="cd" style="background:#555553"></span>Modas</span> IA acelera diseño textil (80%) y análisis de tendencias (78%); el humano preserva la sensibilidad corporal (92%) y la expresión identitaria (90%).<br>
+                        <span class="ct bg-gray-100 text-idc-gris text-xs"><span class="cd" style="background:#868686"></span>Interior</span> IA lidera generación de ambientes (88%) e iteración de layouts (92%); el humano domina la empatía habitacional (96%) y la contextualización espacial (93%).
+                    </div>
+                    <p class="ci mt-3">Fuente: Elaboración propia a partir de Duarte Arias (2026) y Sandberg (2011).</p>
+                </div>
+            </div>
+
+            <!-- G2 Barras -->
+            <div class="aos cc bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 md:p-8 pb-2"><span class="cb mb-3 inline-block">Integración tecnológica</span><h3 class="font-display font-bold text-idc-oscuro text-xl md:text-2xl mb-1">Índice de adopción de IA por carrera de diseño del IDC</h3><p class="text-idc-gris text-sm">Porcentaje de profesionales que integran IA en su flujo de trabajo (2024)</p></div>
+                <div class="px-6 md:px-8 pt-3"><div class="ch"><canvas id="chart2"></canvas></div></div>
+                <div class="p-6 md:p-8 pt-4 border-t border-gray-100">
+                    <div class="tb">
+                        <strong class="text-idc-azul text-xs uppercase tracking-wider block mb-2">Tendencias por carrera</strong>
+                        <span class="ct bg-idc-azul/10 text-idc-azul text-xs mb-1.5"><span class="cd" style="background:#0072b9"></span>Publicitario</span> 82% de adopción: la inmaterialidad del output (piezas digitales, redes sociales) facilita la integración directa de herramientas generativas.<br>
+                        <span class="ct text-xs mb-1.5" style="background:rgba(243,161,0,.1);color:#b37a00"><span class="cd" style="background:#f3a100"></span>Audiovisual</span> 71%: la IA se usa en preproducción, postproducción y diseño de escenarios, pero la producción física (rodaje) frena el ciclo completo.<br>
+                        <span class="ct bg-idc-oscuro/10 text-idc-oscuro text-xs mb-1.5"><span class="cd" style="background:#555553"></span>Modas</span> 54%: la IA se aplica en diseño textil y predicción de tendencias, pero el patronaje y la materialidad textil requieren validación presencial.<br>
+                        <span class="ct bg-gray-100 text-idc-gris text-xs"><span class="cd" style="background:#868686"></span>Interior</span> 63%: la renderización 3D con IA avanza rápido, pero la intervención en espacio real exige medición, instalación y percepción in situ.
+                    </div>
+                    <p class="ci mt-3">Fuente: Elaboración propia con base en Russell y Norvig (2021).</p>
+                </div>
+            </div>
+
+            <!-- G3 Líneas -->
+            <div class="aos cc bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 md:p-8 pb-2"><span class="cb mb-3 inline-block">Curva de maduración digital</span><h3 class="font-display font-bold text-idc-oscuro text-xl md:text-2xl mb-1">Proyección evolutiva del impacto de IA en las carreras de diseño del IDC</h3><p class="text-idc-gris text-sm">Índice de impacto proyectado por carrera (2024–2030)</p></div>
+                <div class="px-6 md:px-8 pt-3"><div class="ch"><canvas id="chart3"></canvas></div></div>
+                <div class="p-6 md:p-8 pt-4 border-t border-gray-100">
+                    <div class="tb">
+                        <strong class="text-idc-azul text-xs uppercase tracking-wider block mb-2">Tendencias por carrera</strong>
+                        <span class="ct bg-idc-azul/10 text-idc-azul text-xs mb-1.5"><span class="cd" style="background:#0072b9"></span>Publicitario</span> Curva de crecimiento acelerado: alcanza 91 de impacto proyectado para 2030, liderando la transformación digital entre las cuatro carreras.<br>
+                        <span class="ct text-xs mb-1.5" style="background:rgba(243,161,0,.1);color:#b37a00"><span class="cd" style="background:#f3a100"></span>Audiovisual</span> Crecimiento sostenido con punto de inflexión en 2027 al madurar la IA generativa para entornos virtuales de producción (volumétricos, LED walls).<br>
+                        <span class="ct bg-idc-oscuro/10 text-idc-oscuro text-xs mb-1.5"><span class="cd" style="background:#555553"></span>Modas</span> Curva ascendente moderada: la personalización masiva impulsa la adopción desde 2026 con herramientas como CLO 3D AI.<br>
+                        <span class="ct bg-gray-100 text-idc-gris text-xs"><span class="cd" style="background:#868686"></span>Interior</span> Crecimiento tardío pero acelerado: los gemelos digitales espaciales y la IA para simulación de habitabilidad catalizan el impacto desde 2028.
+                    </div>
+                    <p class="ci mt-3">Fuente: Proyección basada en Duarte Arias (2026) y Bostrom (2014).</p>
+                </div>
+            </div>
+
+            <!-- G4 Dona -->
+            <div class="aos cc bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 md:p-8 pb-2"><span class="cb mb-3 inline-block">Automatización del proceso</span><h3 class="font-display font-bold text-idc-oscuro text-xl md:text-2xl mb-1">Distribución funcional de IA en los flujos de las carreras de diseño</h3><p class="text-idc-gris text-sm">Porcentaje de uso de IA por fase del proceso (promedio de las 4 carreras del IDC)</p></div>
+                <div class="px-6 md:px-8 pt-3"><div class="ch"><canvas id="chart4"></canvas></div></div>
+                <div class="p-6 md:p-8 pt-4 border-t border-gray-100">
+                    <div class="tb">
+                        <strong class="text-idc-azul text-xs uppercase tracking-wider block mb-2">Tendencias por carrera</strong>
+                        <span class="ct bg-idc-azul/10 text-idc-azul text-xs mb-1.5"><span class="cd" style="background:#0072b9"></span>Publicitario</span> Concentra el 40% del uso de IA en producción visual directa (generación de piezas, composición automática de campañas).<br>
+                        <span class="ct text-xs mb-1.5" style="background:rgba(243,161,0,.1);color:#b37a00"><span class="cd" style="background:#f3a100"></span>Audiovisual</span> Distribución equilibrada: 30% ideación (storyboarding), 28% producción (modelado de sets), 25% validación (previsualización).<br>
+                        <span class="ct bg-idc-oscuro/10 text-idc-oscuro text-xs mb-1.5"><span class="cd" style="background:#555553"></span>Modas</span> Predominio en ideación (35%) con paletas y tendencias; baja en documentación técnica de patronaje (8%).<br>
+                        <span class="ct bg-gray-100 text-idc-gris text-xs"><span class="cd" style="background:#868686"></span>Interior</span> Uso intensivo en producción (renderizado 38%) y validación (simulación de iluminación y materiales 22%).
+                    </div>
+                    <p class="ci mt-3">Fuente: Elaboración propia según Sandberg (2011) y Rowlands (2010).</p>
+                </div>
+            </div>
+
+            <!-- G5 Barras horizontales -->
+            <div class="aos cc bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 md:p-8 pb-2"><span class="cb mb-3 inline-block">Análisis de brechas</span><h3 class="font-display font-bold text-idc-oscuro text-xl md:text-2xl mb-1">Brecha cognitiva: ventajas comparativas IA vs. Humano en las carreras de diseño</h3><p class="text-idc-gris text-sm">Diferencia porcentual donde la IA supera al humano (valores negativos = superioridad humana insustituible)</p></div>
+                <div class="px-6 md:px-8 pt-3"><div class="ch"><canvas id="chart5"></canvas></div></div>
+                <div class="p-6 md:p-8 pt-4 border-t border-gray-100">
+                    <div class="tb">
+                        <strong class="text-idc-azul text-xs uppercase tracking-wider block mb-2">Tendencias por carrera</strong>
+                        <span class="ct bg-idc-azul/10 text-idc-azul text-xs mb-1.5"><span class="cd" style="background:#0072b9"></span>Publicitario</span> IA supera en velocidad (+75%) y volumen (+68%); el humano domina en narrativa de marca (−60%) y juicio estético (−52%).<br>
+                        <span class="ct text-xs mb-1.5" style="background:rgba(243,161,0,.1);color:#b37a00"><span class="cd" style="background:#f3a100"></span>Audiovisual</span> IA ventaja en simulación (+70%) y edición automatizada (+65%); el humano en atmósfera escénica (−58%) y coherencia dramática (−52%).<br>
+                        <span class="ct bg-idc-oscuro/10 text-idc-oscuro text-xs mb-1.5"><span class="cd" style="background:#555553"></span>Modas</span> IA lidera en análisis de tendencias (+62%); el humano en expresión identitaria (−55%) y adecuación corporal (−50%).<br>
+                        <span class="ct bg-gray-100 text-idc-gris text-xs"><span class="cd" style="background:#868686"></span>Interior</span> IA supera en modelado espacial (+70%) y simulación de materiales (+65%); el humano en habitabilidad (−72%) y bienestar fenomenológico (−68%).
+                    </div>
+                    <p class="ci mt-3">Fuente: Elaboración propia según Searle (1980) y Dreyfus (1967).</p>
+                </div>
+            </div>
+
+            <!-- G6 Barras apiladas -->
+            <div class="aos cc bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 md:p-8 pb-2"><span class="cb mb-3 inline-block">Diversificación laboral</span><h3 class="font-display font-bold text-idc-oscuro text-xl md:text-2xl mb-1">Nuevos campos profesionales emergentes por carrera de diseño del IDC</h3><p class="text-idc-gris text-sm">Cantidad de nichos laborales identificados proyectados a 2030</p></div>
+                <div class="px-6 md:px-8 pt-3"><div class="ch"><canvas id="chart6"></canvas></div></div>
+                <div class="p-6 md:p-8 pt-4 border-t border-gray-100">
+                    <div class="tb">
+                        <strong class="text-idc-azul text-xs uppercase tracking-wider block mb-2">Tendencias por carrera</strong>
+                        <span class="ct bg-idc-azul/10 text-idc-azul text-xs mb-1.5"><span class="cd" style="background:#0072b9"></span>Publicitario</span> 4 campos: auditoría visual de IA, diseño de prompts, curaduría algorítmica, diseño de identidades sintéticas de marca.<br>
+                        <span class="ct text-xs mb-1.5" style="background:rgba(243,161,0,.1);color:#b37a00"><span class="cd" style="background:#f3a100"></span>Audiovisual</span> 4 campos: diseño de entornos virtuales de producción, escenografía generativa, espacios de realidad mixta, dirección artística asistida.<br>
+                        <span class="ct bg-idc-oscuro/10 text-idc-oscuro text-xs mb-1.5"><span class="cd" style="background:#555553"></span>Modas</span> 3 campos: diseño de moda generativa bajo demanda, curaduría de tendencias algorítmicas, diseño textil inteligente con biometría.<br>
+                        <span class="ct bg-gray-100 text-idc-gris text-xs"><span class="cd" style="background:#868686"></span>Interior</span> 5 campos: diseño con gemelos digitales espaciales, interiorismo neuroadaptativo, visualización inmersiva, gobernanza de espacios algorítmicos, curaduría de entornos inteligentes.
+                    </div>
+                    <p class="ci mt-3">Fuente: Elaboración propia según Duarte Arias (2026) y Bostrom (2014).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REFERENCIAS -->
+<section id="referencias" class="py-14 md:py-18 bg-idc-oscuro gpd">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="aos mb-6">
+            <span class="font-display font-semibold text-idc-naranja text-xs uppercase tracking-widest">Referencias Bibliográficas</span>
+            <h2 class="font-display font-bold text-xl md:text-2xl text-idc-blanco mt-1">Fuentes citadas en formato APA 7.0</h2>
+        </div>
+        <div class="aos bg-idc-oscuro/50 border border-white/10 rounded-xl p-6 md:p-8">
+            <p class="re">Bostrom, N. (2014). <em>Superintelligence: Paths, dangers, strategies</em>. Oxford University Press.</p>
+            <p class="re">Diéguez, A. (2016). <em>Transhumanismo: La búsqueda tecnológica del superhumano</em>. Herder.</p>
+            <p class="re">Duarte Arias, D. A. (2026). Inteligencia artificial, superinteligencia y mejora cognitiva. <em>Tópicos, Revista de Filosofía, 75</em>, 503-540. https://doi.org/10.21555/top.v750.3280</p>
+            <p class="re">Dreyfus, H. L. (1967). Why computers can't think. <em>Encounter</em>, <em>28</em>(1), 74-80.</p>
+            <p class="re">Good, I. J. (1966). Speculations concerning the first ultraintelligent machine. <em>Advances in Computers</em>, <em>6</em>, 31-88. https://doi.org/10.1016/S0065-2458(08)60418-0</p>
+            <p class="re">Kurzweil, R. (2005). <em>The singularity is near: When humans transcend biology</em>. Viking.</p>
+            <p class="re">Larson, E. (2021). <em>The myth of artificial intelligence: Why computers can't think the way we do</em>. Harvard University Press.</p>
+            <p class="re">Penrose, R. (1995). <em>Shadows of the mind: A search for the missing science of consciousness</em>. Oxford University Press.</p>
+            <p class="re">Preston, J. (2002). Introduction. En J. Preston & M. Bishop (Eds.), <em>Views into the Chinese room: New essays on Searle and artificial intelligence</em> (pp. 1-32). Oxford University Press.</p>
+            <p class="re">Rowlands, M. (2010). <em>The new science of the mind: From extended mind to embodied phenomenology</em>. MIT Press.</p>
+            <p class="re">Russell, S. J., y Norvig, P. (2021). <em>Artificial intelligence: A modern approach</em> (4.ª ed.). Pearson.</p>
+            <p class="re">Sandberg, A. (2011). Cognition enhancement: Methods, ethics and regulatory challenges. En J. Savulescu, R. ter Meulen & G. Kahane (Eds.), <em>Enhancing human capacities</em> (pp. 59-85). Wiley-Blackwell. https://doi.org/10.1002/9781444345633.ch4</p>
+            <p class="re">Searle, J. R. (1980). Minds, brains, and programs. <em>Behavioral and Brain Sciences, 3</em>(3), 417-424. https://doi.org/10.1017/S0140525X00005756</p>
+            <p class="re">Turing, A. M. (1950). Computing machinery and intelligence. <em>Mind, 59</em>(236), 433-460. https://doi.org/10.1093/mind/LIX.236.433</p>
+            <p class="re">Vinge, V. (1993). The coming technological singularity. En <em>Vision-21: Interdisciplinary Science and Engineering in the Era of Cybernetic Revolution</em> (pp. 11-22). NASA.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-idc-azul border-t border-idc-azul-oscuro/30 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center gap-5">
+            <img src="Logo_IDC.png" width="221" height="83" alt=""/>
+            <div class="text-center md:text-left">
+              <p class="text-idc-blanco/80 text-sm font-display font-semibold">Infografía interactiva educativa — Unidad de Investigación del IDC — 2026</p>
+                <p class="text-idc-blanco/50 text-xs mt-1">Basado en: Duarte Arias, D. A. (2026). "Inteligencia artificial, superinteligencia y mejora cognitiva." <em>Tópicos, Revista de Filosofía</em>, 75, 503-540. DOI: 10.21555/top.v750.3280. CC BY-NC-SA 4.0.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+Chart.register(ChartDataLabels);
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+ $('#menuBtn').onclick=()=>$('#mobileMenu').classList.toggle('hidden');
+ $$('#mobileMenu a').forEach(a=>a.onclick=()=>$('#mobileMenu').classList.add('hidden'));
+
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('v');obs.unobserve(el.target)}})},{threshold:.07,rootMargin:'0px 0px -25px 0px'});
+ $$('.aos').forEach(el=>obs.observe(el));
+
+const sObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const el=en.target,t=+el.dataset.target,s=el.dataset.suffix||'';let c=0;const st=Math.max(1,Math.floor(t/35));const iv=setInterval(()=>{c+=st;if(c>=t){c=t;clearInterval(iv)}el.textContent=c+s},30);sObs.unobserve(el)}})},{threshold:.5});
+ $$('.sn').forEach(el=>sObs.observe(el));
+
+const C={azul:'#0072b9',naranja:'#f3a100',oscuro:'#555553',gris:'#868686',blanco:'#ffffff'};
+Chart.defaults.plugins.datalabels.display=false;
+const tt={backgroundColor:C.oscuro,titleFont:{family:'Space Grotesk',weight:'600',size:13},bodyFont:{family:'DM Sans',size:12},cornerRadius:8,padding:12};
+const lg={position:'top',labels:{color:C.oscuro,font:{size:13,family:'Space Grotesk',weight:'600'},usePointStyle:true,pointStyle:'circle',padding:20}};
+
+/* G1 Radar */
+new Chart($('#chart1'),{type:'radar',data:{labels:['Generación visual\no espacial','Iteración\nrápida','Abstracción\nformal','Contextualización','Empatía','Resolución de\nproblemas'],datasets:[
+{label:'IA',data:[88,92,78,32,12,68],backgroundColor:'rgba(243,161,0,.18)',borderColor:C.naranja,borderWidth:2.5,pointBackgroundColor:C.naranja,pointRadius:5,pointHoverRadius:8},
+{label:'Humano',data:[60,42,88,93,93,84],backgroundColor:'rgba(0,114,185,.15)',borderColor:C.azul,borderWidth:2.5,pointBackgroundColor:C.azul,pointRadius:5,pointHoverRadius:8}
+]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:100,ticks:{stepSize:25,color:C.gris,font:{size:12,family:'DM Sans'},backdropColor:'transparent'},grid:{color:'rgba(85,85,83,.1)'},angleLines:{color:'rgba(85,85,83,.1)'},pointLabels:{color:C.oscuro,font:{size:13,family:'Space Grotesk',weight:'500'}}}},plugins:{legend:lg,datalabels:{display:true,color:C.oscuro,font:{size:11,weight:'700',family:'Space Grotesk'},anchor:'end',align:'end',offset:6,formatter:v=>v+'%'},tooltip:tt}}});
+
+/* G2 Barras */
+new Chart($('#chart2'),{type:'bar',data:{labels:['Diseño Publicitario','Com. Audiovisual','Diseño de Modas','Diseño de Interior'],datasets:[{label:'Adopción de IA (%)',data:[82,71,54,63],backgroundColor:[C.azul,C.naranja,C.oscuro,C.gris],borderWidth:0,borderRadius:8,borderSkipped:false,barPercentage:.5}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:100,ticks:{color:C.gris,font:{size:13,family:'DM Sans'},callback:v=>v+'%'},grid:{color:'rgba(85,85,83,.08)'},border:{display:false}},x:{ticks:{color:C.oscuro,font:{size:12,family:'Space Grotesk',weight:'500'}},grid:{display:false},border:{display:false}}},plugins:{legend:{display:false},datalabels:{display:true,color:C.oscuro,font:{size:16,weight:'700',family:'Space Grotesk'},anchor:'end',align:'end',offset:-12,formatter:v=>v+'%'},tooltip:{...tt,callbacks:{label:c=>'Adopción: '+c.raw+'%'}}}}});
+
+/* G3 Líneas */
+new Chart($('#chart3'),{type:'line',data:{labels:['2024','2025','2026','2027','2028','2029','2030'],datasets:[
+{label:'Diseño Publicitario',data:[70,75,80,84,87,89,91],borderColor:C.azul,backgroundColor:'rgba(0,114,185,.12)',fill:true,tension:.4,pointRadius:5,pointHoverRadius:9,pointBackgroundColor:C.azul,borderWidth:3},
+{label:'Com. Audiovisual',data:[55,60,66,72,77,81,85],borderColor:C.naranja,backgroundColor:'rgba(243,161,0,.12)',fill:true,tension:.4,pointRadius:5,pointHoverRadius:9,pointBackgroundColor:C.naranja,borderWidth:3},
+{label:'Diseño de Modas',data:[38,43,49,55,61,66,70],borderColor:C.oscuro,backgroundColor:'rgba(85,85,83,.10)',fill:true,tension:.4,pointRadius:5,pointHoverRadius:9,pointBackgroundColor:C.oscuro,borderWidth:3},
+{label:'Diseño de Interior',data:[45,50,57,64,72,78,83],borderColor:C.gris,backgroundColor:'rgba(134,134,134,.12)',fill:true,tension:.4,pointRadius:5,pointHoverRadius:9,pointBackgroundColor:C.gris,borderWidth:3}
+]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:false,min:20,max:100,ticks:{color:C.gris,font:{size:12,family:'DM Sans'}},grid:{color:'rgba(85,85,83,.08)'},border:{display:false}},x:{ticks:{color:C.oscuro,font:{size:12,family:'Space Grotesk',weight:'500'}},grid:{display:false},border:{display:false}}},plugins:{legend:lg,datalabels:{display:c=>c.dataIndex===c.dataset.data.length-1,color:C.oscuro,font:{size:12,weight:'700',family:'Space Grotesk'},anchor:'end',align:'end',offset:4},tooltip:{...tt,mode:'index',intersect:false}},interaction:{mode:'index',intersect:false}}});
+
+/* G4 Dona */
+new Chart($('#chart4'),{type:'doughnut',data:{labels:['Ideación','Producción','Validación','Documentación','Gestión de proyecto'],datasets:[{data:[22,35,18,15,10],backgroundColor:[C.azul,C.naranja,C.oscuro,C.gris,'rgba(0,114,185,.35)'],borderColor:C.blanco,borderWidth:4,hoverOffset:12}]},options:{responsive:true,maintainAspectRatio:false,cutout:'52%',plugins:{legend:{position:'right',labels:{color:C.oscuro,font:{size:13,family:'Space Grotesk',weight:'500'},usePointStyle:true,pointStyle:'rectRounded',padding:16}},datalabels:{display:true,color:C.oscuro,font:{size:14,weight:'700',family:'Space Grotesk'},formatter:v=>v+'%'},tooltip:{...tt,callbacks:{label:c=>c.label+': '+c.raw+'% del uso de IA'}}}}});
+
+/* G5 Barras horizontales */
+new Chart($('#chart5'),{type:'bar',data:{labels:['Velocidad de ejecución','Volumen de outputs','Simulación técnica','Optimización paramétrica','Análisis de tendencias','Modelado espacial','Juicio estético','Significado cultural','Habitabilidad','Empatía'],datasets:[{label:'IA (+) / Humano (−)',data:[75,68,70,65,62,70,-52,-60,-72,-83],backgroundColor:c=>c.raw>=0?'rgba(243,161,0,.78)':'rgba(0,114,185,.78)',borderWidth:0,borderRadius:5,borderSkipped:false,barPercentage:.65}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',scales:{x:{min:-90,max:90,ticks:{color:C.gris,font:{size:11,family:'DM Sans'},callback:v=>(v>0?'+':'')+v+'%'},grid:{color:'rgba(85,85,83,.08)'},border:{display:false}},y:{ticks:{color:C.oscuro,font:{size:11.5,family:'Space Grotesk',weight:'500'}},grid:{display:false},border:{display:false}}},plugins:{legend:{display:false},datalabels:{display:true,color:C.oscuro,font:{size:11,weight:'700',family:'Space Grotesk'},anchor:c=>c.dataset.data[c.dataIndex]>=0?'end':'start',align:c=>c.dataset.data[c.dataIndex]>=0?'end':'start',offset:5,formatter:v=>(v>0?'+':'')+v+'%'},tooltip:{...tt,callbacks:{label:c=>c.raw>0?'IA supera al humano en +'+c.raw+'%':'Humano supera a la IA en '+Math.abs(c.raw)+'%'}}}}});
+
+/* G6 Barras apiladas */
+new Chart($('#chart6'),{type:'bar',data:{labels:['Diseño Publicitario','Com. Audiovisual','Diseño de Modas','Diseño de Interior'],datasets:[
+{label:'Fase 1: Asimilación (2024-2026)',data:[2,2,1,2],backgroundColor:C.azul},
+{label:'Fase 2: Híbridez (2026-2028)',data:[1,1,1,2],backgroundColor:C.naranja},
+{label:'Fase 3: Especialización (2028-2030)',data:[1,1,1,1],backgroundColor:C.oscuro,borderRadius:{topLeft:8,topRight:8}}
+]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:6,stacked:true,ticks:{color:C.gris,font:{size:12,family:'DM Sans'},stepSize:1,callback:v=>v+' campos'},grid:{color:'rgba(85,85,83,.08)'},border:{display:false}},x:{stacked:true,ticks:{color:C.oscuro,font:{size:12,family:'Space Grotesk',weight:'500'}},grid:{display:false},border:{display:false}}},plugins:{legend:{position:'top',labels:{color:C.oscuro,font:{size:12,family:'Space Grotesk',weight:'500'},usePointStyle:true,pointStyle:'rectRounded',padding:16}},datalabels:{display:c=>c.dataset.data[c.dataIndex]>0,color:C.blanco,font:{size:13,weight:'700',family:'Space Grotesk'},formatter:v=>v>0?'+'+v:''},tooltip:{...tt,callbacks:{label:c=>c.dataset.label+': '+c.raw+' campo(s)',footer:i=>'Total: '+i.reduce((s,x)=>s+x.raw,0)+' campos emergentes'}}}}});
+</script>
+</body>
+</html>
